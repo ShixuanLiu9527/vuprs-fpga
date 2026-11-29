@@ -49,7 +49,7 @@ This register records the current data pointer, which always points to the lates
 
 ## Operating Procedure
 
-`Step 1`: When `1` is written to `DO_FREEZE`, the module is frozen, the circular buffer no longer accepts new data from the `AXI-Stream` bus, and the current pointer of the circular buffer is fixed.  
+`Step 1`: When `1` is written to `DO_FREEZE`, the module is frozen, new frames are no longer written into the circular buffer, and the current pointer is fixed.  
 `Step 2`: After freezing, the host reads the data in the `BRAM` and the value of register `CBP` to obtain a complete segment of the signal.  
 `Step 3`: After obtaining the complete signal, the host writes `0` to `DO_FREEZE` to release the freeze.  
 `Step 4`: After releasing the freeze, the host must reset the module and restart data collection; otherwise the data will be misaligned.  

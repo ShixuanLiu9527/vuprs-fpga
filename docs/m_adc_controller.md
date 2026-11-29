@@ -70,9 +70,7 @@ The value of this register indicates the errors currently encountered; each fiel
 | :---: | :---: | :--- |
 | `[3: 0]` | `ADC_A_ERR` | Hardware error code of `ADC-A` |
 | `[7: 4]` | `ADC_B_ERR` | Hardware error code of `ADC-B` |
-| `8` | `BOF` | `1` = `AXI-Stream` interface buffer overflow error;<br>`0` = no error |
-| `9` | `ERR_POINTER` | `1` = `AXI-Stream` interface buffer pointer error;<br>`0` = no error |
-| `[31: 10]` | - | Reserved |
+| `[31: 8]` | - | Reserved |
 
 The `ADC` hardware error code types are as follows:  
 | Code | Name | Description |
@@ -91,15 +89,15 @@ Any write to this register triggers a reset.
 
 ### `CS` (Continuous Sampling, offset = `1CH`)
 
-This register controls continuous sampling. The register is described as follows:  
+This register controls continuous sampling. A non-zero value enables continuous sampling and `0` disables it:  
   
 **CS Register**
-| Bits | Name | Description |
-| :---: | :---: | :--- |
-| `0` | `IS_CS` | `0` = fixed-point sampling; <br>`1` = continuous sampling; |
-| `[31: 1]` | - | Reserved |
+| Value | Description |
+| :---: | :--- |
+| `0` | Fixed-point sampling |
+| non-zero | Continuous sampling |
 
-When `IS_CS` is `1'b1`, registers `SP` and `SF` are disabled, and the sampling frequency only needs to be set through the `SCI` register.  
+When continuous sampling is enabled, registers `SP` and `SF` are disabled, and the sampling frequency only needs to be set through the `SCI` register.  
 
 ## Sampling Procedure
 

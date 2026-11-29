@@ -70,9 +70,7 @@ $$ C_{sampling} = 32 \times N_{sampling}\ (bytes)$$
 | :---: | :---: | :--- |
 | `[3: 0]` | `ADC_A_ERR` | `ADC-A` 的硬件错误代码 |
 | `[7: 4]` | `ADC_B_ERR` | `ADC-B` 的硬件错误代码 |
-| `8` | `BOF` | `1` = `AXI-Stream` 接口缓冲区溢出错误;<br>`0` = 没有错误. |
-| `9` | `ERR_POINTER` | `1` = `AXI-Stream` 接口缓冲区指针错误;<br>`0` = 没有错误 |
-| `[31: 10]` | - | Reserved |
+| `[31: 8]` | - | Reserved |
 
 `ADC` 硬件错误代码类型如下:  
 | Code | Name | Description |
@@ -91,15 +89,15 @@ $$ C_{sampling} = 32 \times N_{sampling}\ (bytes)$$
 
 ### `CS` (Continuous Sampling, offset = `1CH`)
 
-该寄存器用于控制持续采样, 寄存器描述如下:  
+该寄存器用于控制持续采样, 写入非零值开启持续采样, 写入 `0` 关闭:  
   
 **CS寄存器**
-| Bits | Name | Description |
-| :---: | :---: | :--- |
-| `0` | `IS_CS` | `0` = 定点采样; <br>`1` = 持续采样; |
-| `[31: 1]` | - | Reserved |
+| 取值 | 说明 |
+| :---: | :--- |
+| `0` | 定点采样 |
+| 非零 | 持续采样 |
 
-当 `IS_CS` 为 `1'b1` 时, 寄存器 `SP` 和 `SF` 失效, 仅需通过 `SCI` 寄存器设置采样频率.  
+开启持续采样后, 寄存器 `SP` 和 `SF` 失效, 仅需通过 `SCI` 寄存器设置采样频率.  
 
 ## 采样流程
 

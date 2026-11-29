@@ -34,7 +34,7 @@
 
 ### `UPDATE_FCOEF` (Update FIR Coefficient, offset = `08H`)
 
-对该寄存器的写入操作会触发滤波器组 `系数更新`.  
+对该寄存器的写入操作会更新滤波器组的系数与缩放因子.  
 
 ### `FIR_LEN` (FIR Length, offset = `0CH`)
 
@@ -62,13 +62,14 @@
 | `0` | `REFRESHED` | 刷新状态指示位:<br/>- `1'b0`: 未刷新<br/>- `1'b1`: 已刷新 |
 | `1` | `LEN_UPDATED` | FIR长度更新状态指示位:<br/>- `1'b0`: 长度未更新<br/>- `1'b1`: 长度已更新 |
 | `2` | `COEF_UPDATED` | FIR系数更新状态指示位:<br/>- `1'b0`: 系数未更新<br/>- `1'b1`: 系数已更新 |
-| `[31: 3]` | - | Reserved |
+| `[10: 3]` | `UPDATE_COEF_COUNT` | 系数更新计数器, 每次写 `UPDATE_FLEN` 或 `UPDATE_FCOEF` 时加 1 |
+| `[31: 11]` | - | Reserved |
 
 ### `MAX_FLEN` (Maximum FIR Length, offset = `1CH`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `[31: 0]` | `MAX_FLENGTH` | 硬件支持的最大FIR滤波器长度 (只读) |
+| `[31: 0]` | `MAXIMUM_FILTER_LENGTH` | 硬件支持的最大FIR滤波器长度 (只读) |
 
 ## 操作流程
 

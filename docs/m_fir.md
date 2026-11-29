@@ -34,7 +34,7 @@ A write to this register triggers the `length update` and `coefficient update` o
 
 ### `UPDATE_FCOEF` (Update FIR Coefficient, offset = `08H`)
 
-A write to this register triggers the `coefficient update` of the filter bank.  
+A write to this register updates the coefficients and scale factor of the filter bank.  
 
 ### `FIR_LEN` (FIR Length, offset = `0CH`)
 
@@ -62,13 +62,14 @@ A write to this register triggers the `coefficient update` of the filter bank.
 | `0` | `REFRESHED` | Refresh status indicator:<br/>- `1'b0`: not refreshed<br/>- `1'b1`: refreshed |
 | `1` | `LEN_UPDATED` | FIR length update status indicator:<br/>- `1'b0`: length not updated<br/>- `1'b1`: length updated |
 | `2` | `COEF_UPDATED` | FIR coefficient update status indicator:<br/>- `1'b0`: coefficient not updated<br/>- `1'b1`: coefficient updated |
-| `[31: 3]` | - | Reserved |
+| `[10: 3]` | `UPDATE_COEF_COUNT` | Coefficient update counter, incremented on every write to `UPDATE_FLEN` or `UPDATE_FCOEF` |
+| `[31: 11]` | - | Reserved |
 
 ### `MAX_FLEN` (Maximum FIR Length, offset = `1CH`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `[31: 0]` | `MAX_FLENGTH` | Maximum FIR filter length supported by the hardware (read-only) |
+| `[31: 0]` | `MAXIMUM_FILTER_LENGTH` | Maximum FIR filter length supported by the hardware (read-only) |
 
 ## Operating Procedure
 

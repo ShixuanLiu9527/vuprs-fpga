@@ -87,7 +87,7 @@ Similar to the pre-delay module of a `Frost` beamformer, this module can perform
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `DO_FREEZE` | Freeze control bit:<br/>- `1'b0`: normal operating mode<br/>- `1'b1`: freeze the pre-delay configuration of all channels |
+| `0` | `DO_FREEZE` | Freeze control bit:<br/>- `1'b0`: normal operating mode<br/>- `1'b1`: suspend the pre-delay output (allowing configuration updates) |
 | `[31: 1]` | - | Reserved |
 
 ### `RST` (Reset, offset = `24H`)
@@ -111,7 +111,7 @@ A write to this register triggers a reset.
 
 ## Operating Procedure
 
-`Step 1`: When `1` is written to `DO_FREEZE`, the module is frozen and no longer accepts new data from the `AXI-Stream` bus.  
+`Step 1`: When `1` is written to `DO_FREEZE`, the module suspends its output; incoming frames continue to be received and buffered.  
 `Step 2`: After freezing, the host configures the pre-delay parameters of each channel through the `AXI-Lite` bus.  
 `Step 3`: Write `0` to `DO_FREEZE` to release the freeze.  
 
