@@ -3,25 +3,28 @@
 **Vehicle Underbody Positioning and Recognition System · FPGA**
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
-  <img src="https://img.shields.io/badge/Tool-Vivado-lightgrey?style=flat-square" alt="Vivado" />
-  <img src="https://img.shields.io/badge/Bus-AXI--Stream-lightgrey?style=flat-square" alt="AXI-Stream" />
-  <img src="https://img.shields.io/badge/Link-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="PCIe" />
+  <img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" />
+  <img src="https://img.shields.io/badge/Tool-Vivado-064F8C.svg?style=flat-square" alt="Vivado" />
+  <img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
 </p>
 
-VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延迟, 时域宽带 FIR 波束形成与 DMA 数据通路, 通过 PCIe 2.0 XDMA 与 RK3568 交互. 属于 [VUPRS](https://github.com/ShixuanLiu9527/vuprs-support) 项目.
+<p align="center">
+  <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
+</p>
 
-- **ADC 采集** - AD7606 双通道 ADC, 16 路模拟输入, AXI-Stream 输出.
-- **硬件波束形成** - 预延迟单元与 FIR 滤波器组, 时域宽带波束形成.
-- **循环缓冲** - AXI-Stream BRAM 循环缓冲区, 供 ARM 侧读取原始信号.
-- **高速互联** - AXI DMA + XDMA, 支持寄存器配置与批量数据传输.
+FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [VUPRS](https://github.com/ShixuanLiu9527/vuprs-support) project.
+
+- **ADC acquisition** - AD7606 dual ADC with 16 analog inputs and AXI-Stream output.
+- **Hardware beamforming** - pre-delay unit and FIR filter bank for time-domain broadband beamforming.
+- **Circular buffer** - AXI-Stream BRAM circular buffer for raw signal readout by the ARM side.
+- **High-speed interconnect** - AXI DMA + XDMA for register access and bulk transfers.
 
 ## Block Design
 
 <div align="center">
-  <img src="./docs/image/fpga_structure.png" alt="FPGA 系统架构" style="width:1000px; height:auto;" />
+  <img src="./docs/image/fpga_structure.png" alt="FPGA system architecture" style="width:1000px; height:auto;" />
   <br/>
-  <em>FPGA 系统架构</em>
+  <em>FPGA system architecture</em>
 </div>
 
 <div align="center">
@@ -30,59 +33,59 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
   <em>Vivado Block Design</em>
 </div>
 
-[[ 查看 Block Design 详细设计 ]](./docs/vbd.pdf)
+[[ View the detailed Block Design ]](./docs/vbd.pdf)
 
-## 地址分配
+## Address Map
 
-地址分配与服务端 `configs/fpga_config.json` 保持一致.
+The address map matches `configs/fpga_config.json` on the board-side server.
 
-| 区域 | 基地址 | 大小 |
+| Region | Base | Size |
 | :--- | :--- | :--- |
 | DDR3 (MIG) | `0x0000_0000` | 512 MB |
-| FIR 系数 BRAM | `0x2001_0000` | 32 KB |
-| SG 描述符 BRAM | `0x2002_0000` | 8 KB |
-| 循环缓冲 BRAM | `0x2003_0000` | 16 KB |
-| AXI DMA 寄存器 | `0x4000_0000` | 64 KB |
+| FIR coefficient BRAM | `0x2001_0000` | 32 KB |
+| SG descriptor BRAM | `0x2002_0000` | 8 KB |
+| Circular buffer BRAM | `0x2003_0000` | 16 KB |
+| AXI DMA registers | `0x4000_0000` | 64 KB |
 | ADC Controller | `0x4001_0000` | 64 KB |
 | Circular Buffer | `0x4002_0000` | 64 KB |
 | FIR Filter Bank | `0x4003_0000` | 64 KB |
 | Pre-delay Unit | `0x4004_0000` | 64 KB |
 
-## 波束形成链路
+## Beamforming Chain
 
 <div align="center">
-  <img src="./docs/image/fir_filter_bank.png" alt="时域宽带 FIR 波束形成" style="width:1000px; height:auto;" />
+  <img src="./docs/image/fir_filter_bank.png" alt="Time-domain broadband FIR beamforming" style="width:1000px; height:auto;" />
   <br/>
-  <em>时域宽带 FIR 波束形成</em>
+  <em>Time-domain broadband FIR beamforming</em>
 </div>
 
-## IP 核与手册
+## IP Cores & Manuals
 
-| IP 核 | 功能 | 手册 |
+| IP Core | Function | Manual |
 | :--- | :--- | :--- |
-| AXI-Stream ADC Controller | 16 通道 ADC 采集, AXI-Lite 寄存器控制 | [Programming Manual](./docs/m_adc_controller.md) |
-| AXI-Stream BRAM Circular Buffer | 原始信号环形缓冲, AXI-Full 读取 | [Programming Manual](./docs/m_circular_buffer.md) |
-| AXI-Stream Beamforming Pre-delay Unit | 时域整数周期预延迟 | [Programming Manual](./docs/m_predelay.md) |
-| AXI-Stream FIR Filter Bank | 时域宽带 FIR 波束形成 | [Programming Manual](./docs/m_fir.md) |
+| AXI-Stream ADC Controller | 16-channel ADC acquisition with AXI-Lite register control | [Programming Manual](./docs/m_adc_controller.md) |
+| AXI-Stream BRAM Circular Buffer | Raw signal ring buffer, AXI-Full readout | [Programming Manual](./docs/m_circular_buffer.md) |
+| AXI-Stream Beamforming Pre-delay Unit | Time-domain integer-sample pre-delay | [Programming Manual](./docs/m_predelay.md) |
+| AXI-Stream FIR Filter Bank | Time-domain broadband FIR beamforming | [Programming Manual](./docs/m_fir.md) |
 
-## 源码与使用
+## Source & Artifacts
 
-- IP 核 RTL 位于 `rtl/ip` 子模块 ([vuprs-fpga-ip-hdl](https://github.com/ShixuanLiu9527/vuprs-fpga-ip-hdl.git)), 首次拉取后执行:
+- The IP RTL lives in the `rtl/ip` submodule ([vuprs-fpga-ip-hdl](https://github.com/ShixuanLiu9527/vuprs-fpga-ip-hdl.git)); initialize it after cloning:
 
   ```bash
   git submodule update --init --recursive
   ```
 
-- 预编译产物位于 `mcs/`: `vuprs_mcs.mcs` 用于 SPI Flash 烧录, `vbd_wrapper.bit` 用于 JTAG 调试.
+- Prebuilt artifacts are in `mcs/`: `vuprs_mcs.mcs` for SPI Flash programming and `vbd_wrapper.bit` for JTAG debug.
 
-## 仓库结构
+## Repository Layout
 
-| 路径 | 内容 |
+| Path | Content |
 | :--- | :--- |
-| `constrs/` | 引脚与时序约束 (`pins.xdc`, `timing.xdc`, `vuprs_ddr3_pinout.ucf`) |
-| `docs/` | Block Design PDF, IP 手册与设计框图 |
-| `mcs/` | 预编译 `bit` / `MCS` 文件 |
-| `rtl/` | Vivado 工程与 IP 子模块 |
+| `constrs/` | Pin and timing constraints (`pins.xdc`, `timing.xdc`, `vuprs_ddr3_pinout.ucf`) |
+| `docs/` | Block Design PDF, IP manuals and diagrams |
+| `mcs/` | Prebuilt `bit` / `MCS` files |
+| `rtl/` | Vivado project and IP submodule |
 
 ---
 _Shixuan Liu 2025_
