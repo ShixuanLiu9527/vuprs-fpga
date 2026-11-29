@@ -93,4 +93,4 @@ The FT2232 EEPROM configuration tool and its guide are in [`jtag/`](./jtag/READM
 | `rtl/` | Vivado project and IP submodule |
 
 ---
-_Shixuan Liu 2025_
+shixuanliu2025

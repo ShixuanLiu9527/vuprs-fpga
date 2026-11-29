@@ -1,52 +1,58 @@
 # `AXI-Stream BRAM Circular Buffer` Programming Manual
 
-## IP 核简要描述
+[← Back to home](../README.md)
 
-该 `IP` 核是原始数据的环形缓冲区.  
-`IP` 核将数据存储到外接的 `BRAM`, `ARM` 端通过 `AXI-Full` 总线访问该存储设备, 读取其中 `16` 通道的原始信号数据, 这些数据将用于计算信号协方差矩阵.  
+<p align="center">
+  <b>English</b> &nbsp;|&nbsp; <a href="./m_circular_buffer_cn.md">简体中文</a>
+</p>
 
-## 寄存器列表
+## Brief Description of the IP Core
+
+This `IP` core is a circular buffer for raw data.  
+The `IP` core stores data in an external `BRAM`; the `ARM` side accesses this storage device through the `AXI-Full` bus to read the raw signal data of the `16` channels, which will be used to calculate the signal covariance matrix.  
+
+## Register List
 
 | `Address` | `Name` | `R/W` | `Description` |
 | :--- | :--- | :--- | :--- |
-| `0x00` | `FREEZE` | `R/W` | 冻结控制寄存器 (Freeze) |
-| `0x04` | `RST` | `R/W` | 软件复位 (Reset) |
-| `0x08` | `RS` | `R` | 运行状态寄存器 (Run Status) |
-| `0x0C` | `CBP` | `R/W` | 当前指针寄存器 (Current BRAM Pointer) |
+| `0x00` | `FREEZE` | `R/W` | Freeze control register (Freeze) |
+| `0x04` | `RST` | `R/W` | Software reset (Reset) |
+| `0x08` | `RS` | `R` | Run status register (Run Status) |
+| `0x0C` | `CBP` | `R/W` | Current pointer register (Current BRAM Pointer) |
 
 ### `FREEZE` (Freeze, offset = `00H`)
 
-**FREEZE寄存器**
+**FREEZE Register**
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `DO_FREEZE` | 1: 冻结, 0: 解冻 |
+| `0` | `DO_FREEZE` | 1: freeze, 0: unfreeze |
 | `[31: 1]` | - | Reserved |
 
-`DO_FREEZE` 位的值决定模块是否被冻结.  
+The value of the `DO_FREEZE` bit determines whether the module is frozen.  
 
 ### `RST` (Reset, offset = `04H`)
 
-对该寄存器的写操作会触发模块复位.  
+A write to this register triggers a module reset.  
 
 ### `RS` (Run Status, offset = `08H`)
 
-**FREEZE寄存器**
+**FREEZE Register**
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `FREEZED` | 1: 模块已经被冻结, 0: 模块被解冻 |
-| `1` | `REFRESHED` | 1: 模块完成数据刷新, 0: 模块没有完成数据刷新 |\
+| `0` | `FREEZED` | 1: the module is frozen, 0: the module is unfrozen |
+| `1` | `REFRESHED` | 1: the module has completed data refresh, 0: the module has not completed data refresh |\
 | `[31: 2]` | - | Reserved |
 
 ### `CBP` (Current BRAM Pointer, offset = `0CH`)
 
-该寄存器记录了当前数据指针, 总是指向最新的数据位置.  
+This register records the current data pointer, which always points to the latest data position.  
 
-## 操作流程
+## Operating Procedure
 
-`Step 1`: 向 `DO_FREEZE` 被写入 `1` 时, 模块被冻结, 环形缓冲区不再接受 `AXI-Stream` 总线发来的新数据, 同时环形缓冲区当前指针被固定.  
-`Step 2`: 上位机在冻结后读取 `BRAM` 中的数据和寄存器 `CBP` 的值, 即可得到一段完整信号.  
-`Step 3`: 得到完整信号后, 上位机向 `DO_FREEZE` 写入 `0`, 释放冻结.  
-`Step 4`: 释放冻结后, 上位机必须复位模块, 重新开始收集数据, 否则数据将错位.  
+`Step 1`: When `1` is written to `DO_FREEZE`, the module is frozen, the circular buffer no longer accepts new data from the `AXI-Stream` bus, and the current pointer of the circular buffer is fixed.  
+`Step 2`: After freezing, the host reads the data in the `BRAM` and the value of register `CBP` to obtain a complete segment of the signal.  
+`Step 3`: After obtaining the complete signal, the host writes `0` to `DO_FREEZE` to release the freeze.  
+`Step 4`: After releasing the freeze, the host must reset the module and restart data collection; otherwise the data will be misaligned.  
 
 ---
-_Shixuan Liu 2026_
+shixuanliu2025

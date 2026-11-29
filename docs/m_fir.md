@@ -1,78 +1,84 @@
 # `AXI-Stream FIR Filter Bank` Programming Manual
 
-## IP 核简要描述
+[← Back to home](../README.md)
 
-本系统通过该 `IP` 核的 `FIR` 滤波器组完成时域宽带声学波束形成.  
-滤波器系数存储与外挂的 `BRAM` 中, 可通过 `AXI-Full` 读写.  
+<p align="center">
+  <b>English</b> &nbsp;|&nbsp; <a href="./m_fir_cn.md">简体中文</a>
+</p>
 
-## 寄存器列表
+## Brief Description of the IP Core
 
-根据您提供的寄存器定义，我将为您整理成规范的寄存器列表表格：
+This system uses the `FIR` filter bank of this `IP` core to perform time-domain broadband acoustic beamforming.  
+The filter coefficients are stored in an external `BRAM` and can be read and written through the `AXI-Full` bus.  
 
-## 寄存器列表
+## Register List
+
+Based on the register definitions you provided, I will organize them into a standard register list table:
+
+## Register List
 
 | `Address` | `Name` | `R/W` | `Description` |
 | :---: | :---: | :---: | :--- |
-| `0x00` | `RST` | `R/W` | 软件复位寄存器 (Reset) |
-| `0x04` | `UPDATE_FLEN` | `R/W` | FIR长度更新寄存器 (Update FIR Length) |
-| `0x08` | `UPDATE_FCOEF` | `R/W` | FIR系数更新寄存器 (Update FIR Coefficient) |
-| `0x0C` | `FIR_LEN` | `R/W` | FIR长度配置寄存器 (FIR Length) |
-| `0x10` | `FIR_COEF_SCALE` | `R/W` | FIR系数缩放寄存器 (FIR Coefficient Scale) |
-| `0x14` | `RSC` | `R/W` | 运行状态控制寄存器 (Run Status Control) |
-| `0x18` | `RS` | `R` | 运行状态寄存器 (Run Status) |
-| `0x1C` | `MAX_FLEN` | `R` | 最大FIR长度寄存器 (Maximum FIR Length) |
+| `0x00` | `RST` | `R/W` | Software reset register (Reset) |
+| `0x04` | `UPDATE_FLEN` | `R/W` | FIR length update register (Update FIR Length) |
+| `0x08` | `UPDATE_FCOEF` | `R/W` | FIR coefficient update register (Update FIR Coefficient) |
+| `0x0C` | `FIR_LEN` | `R/W` | FIR length configuration register (FIR Length) |
+| `0x10` | `FIR_COEF_SCALE` | `R/W` | FIR coefficient scale register (FIR Coefficient Scale) |
+| `0x14` | `RSC` | `R/W` | Run status control register (Run Status Control) |
+| `0x18` | `RS` | `R` | Run status register (Run Status) |
+| `0x1C` | `MAX_FLEN` | `R` | Maximum FIR length register (Maximum FIR Length) |
 
 ### `RST` (Reset, offset = `00H`)
 
-对寄存器的写入操作会触发复位.  
+A write to this register triggers a reset.  
 
 ### `UPDATE_FLEN` (Update FIR Length, offset = `04H`)
 
-对该寄存器的写入操作会触发滤波器组 `长度更新` 和 `系数更新`.  
+A write to this register triggers the `length update` and `coefficient update` of the filter bank.  
 
 ### `UPDATE_FCOEF` (Update FIR Coefficient, offset = `08H`)
 
-对该寄存器的写入操作会触发滤波器组 `系数更新`.  
+A write to this register triggers the `coefficient update` of the filter bank.  
 
 ### `FIR_LEN` (FIR Length, offset = `0CH`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `[31: 0]` | `FIR_LENGTH` | FIR 滤波器长度值 |
+| `[31: 0]` | `FIR_LENGTH` | FIR filter length value |
 
 ### `FIR_COEF_SCALE` (FIR Coefficient Scale, offset = `10H`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `[31: 0]` | `COEF_SCALE` | FIR系数缩放因子值 (Q16.16 定点数) |
+| `[31: 0]` | `COEF_SCALE` | FIR coefficient scale factor value (Q16.16 fixed-point number) |
 
 ### `RSC` (Run Status Control, offset = `14H`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `RUN_EN` | 运行使能控制位：<br/>- `1'b0`: 停止运行<br/>- `1'b1`: 使能运行 |
+| `0` | `RUN_EN` | Run enable control bit:<br/>- `1'b0`: stop running<br/>- `1'b1`: enable running |
 | `[31: 1]` | - | Reserved |
 
 ### `RS` (Run Status, offset = `18H`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `REFRESHED` | 刷新状态指示位：<br/>- `1'b0`: 未刷新<br/>- `1'b1`: 已刷新 |
-| `1` | `LEN_UPDATED` | FIR长度更新状态指示位：<br/>- `1'b0`: 长度未更新<br/>- `1'b1`: 长度已更新 |
-| `2` | `COEF_UPDATED` | FIR系数更新状态指示位：<br/>- `1'b0`: 系数未更新<br/>- `1'b1`: 系数已更新 |
+| `0` | `REFRESHED` | Refresh status indicator:<br/>- `1'b0`: not refreshed<br/>- `1'b1`: refreshed |
+| `1` | `LEN_UPDATED` | FIR length update status indicator:<br/>- `1'b0`: length not updated<br/>- `1'b1`: length updated |
+| `2` | `COEF_UPDATED` | FIR coefficient update status indicator:<br/>- `1'b0`: coefficient not updated<br/>- `1'b1`: coefficient updated |
 | `[31: 1]` | - | Reserved |
 
 ### `MAX_FLEN` (Maximum FIR Length, offset = `1CH`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `[31: 0]` | `MAX_FLENGTH` | 硬件支持的最大FIR滤波器长度 (只读) |
+| `[31: 0]` | `MAX_FLENGTH` | Maximum FIR filter length supported by the hardware (read-only) |
 
-## 操作流程
+## Operating Procedure
 
-`Step 1`: 将新的滤波器系数写入模块外挂 `BRAM`.  
-`Step 2`: 如果需要, 将新的滤波器长度写入 `FIR_LEN`.  
-`Step 3`: 触发长度更新, 写寄存器 `UPDATE_FLEN`.  
+`Step 1`: Write the new filter coefficients into the `BRAM` attached to the module.  
+`Step 2`: If needed, write the new filter length into `FIR_LEN`.  
+`Step 3`: Trigger a length update by writing to register `UPDATE_FLEN`.  
 
 ---
-_Shixuan Liu 2026_
+shixuanliu2025

@@ -63,10 +63,10 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 
 | IP 核 | 功能 | 手册 |
 | :--- | :--- | :--- |
-| AXI-Stream ADC Controller | 16 通道 ADC 采集, AXI-Lite 寄存器控制 | [Programming Manual](./m_adc_controller.md) |
-| AXI-Stream BRAM Circular Buffer | 原始信号环形缓冲, AXI-Full 读取 | [Programming Manual](./m_circular_buffer.md) |
-| AXI-Stream Beamforming Pre-delay Unit | 时域整数周期预延迟 | [Programming Manual](./m_predelay.md) |
-| AXI-Stream FIR Filter Bank | 时域宽带 FIR 波束形成 | [Programming Manual](./m_fir.md) |
+| AXI-Stream ADC Controller | 16 通道 ADC 采集, AXI-Lite 寄存器控制 | [Programming Manual](./m_adc_controller_cn.md) |
+| AXI-Stream BRAM Circular Buffer | 原始信号环形缓冲, AXI-Full 读取 | [Programming Manual](./m_circular_buffer_cn.md) |
+| AXI-Stream Beamforming Pre-delay Unit | 时域整数周期预延迟 | [Programming Manual](./m_predelay_cn.md) |
+| AXI-Stream FIR Filter Bank | 时域宽带 FIR 波束形成 | [Programming Manual](./m_fir_cn.md) |
 
 ## 源码与使用
 
@@ -80,7 +80,7 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 
 ## JTAG
 
-[`jtag/`](./jtag/README.md) 下为 `FT2232` `EEPROM` 配置工具与烧写说明; 使用 `VIVADO` 通过 `TYPE-C` JTAG 口识别板卡前, 需要先配置 `EEPROM`.
+[`jtag/`](../jtag/README.md) 下为 `FT2232` `EEPROM` 配置工具与烧写说明; 使用 `VIVADO` 通过 `TYPE-C` JTAG 口识别板卡前, 需要先配置 `EEPROM`.
 
 ## 仓库结构
 
@@ -93,4 +93,4 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 | `rtl/` | Vivado 工程与 IP 子模块 |
 
 ---
-_Shixuan Liu 2025_
+shixuanliu2025
