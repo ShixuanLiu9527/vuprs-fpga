@@ -78,12 +78,17 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 
 - 预编译产物位于 `mcs/`: `vuprs_mcs.mcs` 用于 SPI Flash 烧录, `vbd_wrapper.bit` 用于 JTAG 调试.
 
+## JTAG
+
+[`jtag/`](./jtag/README.md) 下为 `FT2232` `EEPROM` 配置工具与烧写说明; 使用 `VIVADO` 通过 `TYPE-C` JTAG 口识别板卡前, 需要先配置 `EEPROM`.
+
 ## 仓库结构
 
 | 路径 | 内容 |
 | :--- | :--- |
 | `constrs/` | 引脚与时序约束 (`pins.xdc`, `timing.xdc`, `vuprs_ddr3_pinout.ucf`) |
 | `docs/` | Block Design PDF, IP 手册与设计框图 |
+| `jtag/` | JTAG 接口的 FT2232 EEPROM 配置工具 |
 | `mcs/` | 预编译 `bit` / `MCS` 文件 |
 | `rtl/` | Vivado 工程与 IP 子模块 |
 

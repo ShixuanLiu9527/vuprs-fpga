@@ -78,12 +78,17 @@ The address map matches `configs/fpga_config.json` on the board-side server.
 
 - Prebuilt artifacts are in `mcs/`: `vuprs_mcs.mcs` for SPI Flash programming and `vbd_wrapper.bit` for JTAG debug.
 
+## JTAG
+
+The FT2232 EEPROM configuration tool and its guide are in [`jtag/`](./jtag/README.md); configure the EEPROM before Vivado can identify the board over the TYPE-C JTAG port.
+
 ## Repository Layout
 
 | Path | Content |
 | :--- | :--- |
 | `constrs/` | Pin and timing constraints (`pins.xdc`, `timing.xdc`, `vuprs_ddr3_pinout.ucf`) |
 | `docs/` | Block Design PDF, IP manuals and diagrams |
+| `jtag/` | FT2232 EEPROM configuration tool for the JTAG interface |
 | `mcs/` | Prebuilt `bit` / `MCS` files |
 | `rtl/` | Vivado project and IP submodule |
 
