@@ -12,7 +12,7 @@
   <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
 </p>
 
-FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [VUPRS](https://github.com/ShixuanLiu9527/vuprs-support) project.
+FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [VUPRS](https://github.com/ShixuanLiu9527/vuprs) project.
 
 - **ADC acquisition** - AD7606 dual ADC with 16 analog inputs and AXI-Stream output.
 - **Hardware beamforming** - pre-delay unit and FIR filter bank for time-domain broadband beamforming.

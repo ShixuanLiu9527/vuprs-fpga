@@ -12,7 +12,7 @@
   <a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 </p>
 
-VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延迟, 时域宽带 FIR 波束形成与 DMA 数据通路, 通过 PCIe 2.0 XDMA 与 RK3568 交互. 属于 [VUPRS](https://github.com/ShixuanLiu9527/vuprs-support) 项目.
+VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延迟, 时域宽带 FIR 波束形成与 DMA 数据通路, 通过 PCIe 2.0 XDMA 与 RK3568 交互. 属于 [VUPRS](https://github.com/ShixuanLiu9527/vuprs) 项目.
 
 - **ADC 采集** - AD7606 双通道 ADC, 16 路模拟输入, AXI-Stream 输出.
 - **硬件波束形成** - 预延迟单元与 FIR 滤波器组, 时域宽带波束形成.
