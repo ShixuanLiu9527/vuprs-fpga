@@ -36,11 +36,11 @@ A write to this register triggers a module reset.
 
 ### `RS` (Run Status, offset = `08H`)
 
-**FREEZE Register**
+**RS Register**
 | Bits | Name | Description |
 | :---: | :---: | :--- |
 | `0` | `FREEZED` | 1: the module is frozen, 0: the module is unfrozen |
-| `1` | `REFRESHED` | 1: the module has completed data refresh, 0: the module has not completed data refresh |\
+| `1` | `REFRESHED` | 1: the module has completed data refresh, 0: the module has not completed data refresh |
 | `[31: 2]` | - | Reserved |
 
 ### `CBP` (Current BRAM Pointer, offset = `0CH`)

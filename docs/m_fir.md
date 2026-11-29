@@ -13,10 +13,6 @@ The filter coefficients are stored in an external `BRAM` and can be read and wri
 
 ## Register List
 
-Based on the register definitions you provided, I will organize them into a standard register list table:
-
-## Register List
-
 | `Address` | `Name` | `R/W` | `Description` |
 | :---: | :---: | :---: | :--- |
 | `0x00` | `RST` | `R/W` | Software reset register (Reset) |
@@ -66,7 +62,7 @@ A write to this register triggers the `coefficient update` of the filter bank.
 | `0` | `REFRESHED` | Refresh status indicator:<br/>- `1'b0`: not refreshed<br/>- `1'b1`: refreshed |
 | `1` | `LEN_UPDATED` | FIR length update status indicator:<br/>- `1'b0`: length not updated<br/>- `1'b1`: length updated |
 | `2` | `COEF_UPDATED` | FIR coefficient update status indicator:<br/>- `1'b0`: coefficient not updated<br/>- `1'b1`: coefficient updated |
-| `[31: 1]` | - | Reserved |
+| `[31: 3]` | - | Reserved |
 
 ### `MAX_FLEN` (Maximum FIR Length, offset = `1CH`)
 

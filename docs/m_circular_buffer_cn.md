@@ -1,4 +1,4 @@
-# `AXI-Stream BRAM Circular Buffer` Programming Manual
+# `AXI-Stream BRAM Circular Buffer` 编程手册
 
 [← 返回项目主页](./README_cn.md)
 
@@ -36,11 +36,11 @@
 
 ### `RS` (Run Status, offset = `08H`)
 
-**FREEZE寄存器**
+**RS 寄存器**
 | Bits | Name | Description |
 | :---: | :---: | :--- |
 | `0` | `FREEZED` | 1: 模块已经被冻结, 0: 模块被解冻 |
-| `1` | `REFRESHED` | 1: 模块完成数据刷新, 0: 模块没有完成数据刷新 |\
+| `1` | `REFRESHED` | 1: 模块完成数据刷新, 0: 模块没有完成数据刷新 |
 | `[31: 2]` | - | Reserved |
 
 ### `CBP` (Current BRAM Pointer, offset = `0CH`)

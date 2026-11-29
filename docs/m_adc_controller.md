@@ -44,7 +44,7 @@ $$ N_{sampling} = SP \times SF\ (points)$$
   
 Each sampling point produces `16`-bit `ADC` data for `16` channels; therefore, the number of data bytes $C_{sampling}$ corresponding to $N_{sampling}$ is:
 
-$$ C_{sampling} = 32 \times N_{total}\ (bytes)$$
+$$ C_{sampling} = 32 \times N_{sampling}\ (bytes)$$
   
 ### `STR` (Sampling Trigger & Ready, offset = `0CH`)
   
@@ -110,14 +110,14 @@ For each sampling operation, operate the registers strictly in the following ord
 `Step 3`: If needed, write the desired number of sampling points to the `SP` register;  
 `Step 4`: If needed, write the desired number of sampling frames to the `SF` register;  
 `Step 5`: If needed, configure bit `0` of the `CS` register to enable continuous sampling; in this case the operations in `Step 3` & `Step 4` are invalid;  
-`Step 5`: Write any value to the `STR` register to start sampling;  
-`Step 6`: (Wait for this sampling to complete) if needed, read the `STR` register and wait for `STR[0]` to be set by hardware;  
+`Step 6`: Write any value to the `STR` register to start sampling;  
+`Step 7`: (Wait for this sampling to complete) if needed, read the `STR` register and wait for `STR[0]` to be set by hardware;  
 
 ## About the Data Frame Header and Frame Footer
 
 The frame header and frame footer are `32` bytes each. Please set the desired frame header and frame footer in the `IP` core configuration interface:  
 
-<img src="../docs/image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
+<img src="image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
 
 ---
 shixuanliu2025

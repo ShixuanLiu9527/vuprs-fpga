@@ -1,4 +1,4 @@
-# `AXI-Stream FIR Filter Bank` Programming Manual
+# `AXI-Stream FIR Filter Bank` 编程手册
 
 [← 返回项目主页](./README_cn.md)
 
@@ -10,10 +10,6 @@
 
 本系统通过该 `IP` 核的 `FIR` 滤波器组完成时域宽带声学波束形成.  
 滤波器系数存储与外挂的 `BRAM` 中, 可通过 `AXI-Full` 读写.  
-
-## 寄存器列表
-
-根据您提供的寄存器定义，我将为您整理成规范的寄存器列表表格：
 
 ## 寄存器列表
 
@@ -56,17 +52,17 @@
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `RUN_EN` | 运行使能控制位：<br/>- `1'b0`: 停止运行<br/>- `1'b1`: 使能运行 |
+| `0` | `RUN_EN` | 运行使能控制位:<br/>- `1'b0`: 停止运行<br/>- `1'b1`: 使能运行 |
 | `[31: 1]` | - | Reserved |
 
 ### `RS` (Run Status, offset = `18H`)
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `REFRESHED` | 刷新状态指示位：<br/>- `1'b0`: 未刷新<br/>- `1'b1`: 已刷新 |
-| `1` | `LEN_UPDATED` | FIR长度更新状态指示位：<br/>- `1'b0`: 长度未更新<br/>- `1'b1`: 长度已更新 |
-| `2` | `COEF_UPDATED` | FIR系数更新状态指示位：<br/>- `1'b0`: 系数未更新<br/>- `1'b1`: 系数已更新 |
-| `[31: 1]` | - | Reserved |
+| `0` | `REFRESHED` | 刷新状态指示位:<br/>- `1'b0`: 未刷新<br/>- `1'b1`: 已刷新 |
+| `1` | `LEN_UPDATED` | FIR长度更新状态指示位:<br/>- `1'b0`: 长度未更新<br/>- `1'b1`: 长度已更新 |
+| `2` | `COEF_UPDATED` | FIR系数更新状态指示位:<br/>- `1'b0`: 系数未更新<br/>- `1'b1`: 系数已更新 |
+| `[31: 3]` | - | Reserved |
 
 ### `MAX_FLEN` (Maximum FIR Length, offset = `1CH`)
 

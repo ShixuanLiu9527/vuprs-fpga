@@ -1,4 +1,4 @@
-# `AXI-Stream ADC Controller` Programming Manual
+# `AXI-Stream ADC Controller` 编程手册
 
 [← 返回项目主页](./README_cn.md)
 
@@ -44,7 +44,7 @@ $$ N_{sampling} = SP \times SF\ (points)$$
   
 每个采样点都会产生 `16` 个通道的 `16` 位 `ADC` 数据, 因此 $N_{sampling}$ 对应的数据字节数 $C_{sampling}$ 为:  
 
-$$ C_{sampling} = 32 \times N_{total}\ (bytes)$$
+$$ C_{sampling} = 32 \times N_{sampling}\ (bytes)$$
   
 ### `STR` (Sampling Trigger & Ready, offset = `0CH`)
   
@@ -110,14 +110,14 @@ $$ C_{sampling} = 32 \times N_{total}\ (bytes)$$
 `Step 3`: 如果需要, 向 `SP` 寄存器写入期望的采样点数;  
 `Step 4`: 如果需要, 向 `SF` 寄存器写入期望的采样帧数;  
 `Step 5`: 如果需要, 配置 `CS` 寄存器的 `bit0` 开启持续采样, 此时 `Step 3` & `Step 4` 的操作无效;  
-`Step 5`: 向 `STR` 寄存器写入任意值, 开启采样;  
-`Step 6`: (等待本次采样完成) 如果需要, 读 `STR` 寄存器, 等待 `STR[0]` 被硬件置位;  
+`Step 6`: 向 `STR` 寄存器写入任意值, 开启采样;  
+`Step 7`: (等待本次采样完成) 如果需要, 读 `STR` 寄存器, 等待 `STR[0]` 被硬件置位;  
 
 ## 关于数据帧头和数据帧尾
 
 帧头和帧尾为 `32` 字节, 请在 `IP` 核配置界面设置需要的帧头和帧尾:  
 
-<img src="../docs/image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
+<img src="image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
 
 ---
 shixuanliu2025

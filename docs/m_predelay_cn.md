@@ -1,4 +1,4 @@
-# `AXI-Stream Beamforming Pre-delay Unit` Programming Manual
+# `AXI-Stream Beamforming Pre-delay Unit` 编程手册
 
 [← 返回项目主页](./README_cn.md)
 
@@ -87,7 +87,7 @@
 
 | Bits | Name | Description |
 | :---: | :---: | :--- |
-| `0` | `DO_FREEZE` | 冻结控制位：<br/>- `1'b0`: 正常操作模式<br/>- `1'b1`: 冻结所有通道的预延迟配置 |
+| `0` | `DO_FREEZE` | 冻结控制位:<br/>- `1'b0`: 正常操作模式<br/>- `1'b1`: 冻结所有通道的预延迟配置 |
 | `[31: 1]` | - | Reserved |
 
 ### `RST` (Reset, offset = `24H`)
