@@ -43,8 +43,8 @@ The address map matches `configs/fpga_config.json` on the board-side server.
 | :--- | :--- | :--- |
 | DDR3 (MIG) | `0x0000_0000` | 512 MB |
 | FIR coefficient BRAM | `0x2001_0000` | 32 KB |
-| SG descriptor BRAM | `0x2002_0000` | 8 KB |
-| Circular buffer BRAM | `0x2003_0000` | 16 KB |
+| SG descriptor BRAM | `0x2002_0000` | 16 KB |
+| Circular buffer BRAM | `0x2003_0000` | 32 KB |
 | AXI DMA registers | `0x4000_0000` | 64 KB |
 | ADC Controller | `0x4001_0000` | 64 KB |
 | Circular Buffer | `0x4002_0000` | 64 KB |
