@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./m_circular_buffer_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./m_circular_buffer_cn.md">简体中文</a>
 
 ## Brief Description of the IP Core
 
@@ -55,4 +53,5 @@ This register records the current data pointer, which always points to the lates
 `Step 4`: After releasing the freeze, the host must reset the module and restart data collection; otherwise the data will be misaligned.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

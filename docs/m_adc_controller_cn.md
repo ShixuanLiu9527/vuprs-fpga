@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./m_adc_controller.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./m_adc_controller.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 ## IP 核简要描述
 
@@ -118,4 +116,5 @@ $$ C_{sampling} = 32 \times N_{sampling}\ (bytes)$$
 <img src="image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

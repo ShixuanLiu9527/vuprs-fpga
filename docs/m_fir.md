@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./m_fir_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./m_fir_cn.md">简体中文</a>
 
 ## Brief Description of the IP Core
 
@@ -78,4 +76,5 @@ A write to this register updates the coefficients and scale factor of the filter
 `Step 3`: Trigger a length update by writing to register `UPDATE_FLEN`.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

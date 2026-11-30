@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./m_fir.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./m_fir.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 ## IP 核简要描述
 
@@ -78,4 +76,5 @@
 `Step 3`: 触发长度更新, 写寄存器 `UPDATE_FLEN`.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./m_predelay.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./m_predelay.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 ## IP 核简要描述
 
@@ -116,4 +114,5 @@
 `Step 3`: 向 `DO_FREEZE` 写入 `0`, 释放冻结.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

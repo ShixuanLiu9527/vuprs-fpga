@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./m_adc_controller_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./m_adc_controller_cn.md">简体中文</a>
 
 ## Brief Description of the IP Core
 
@@ -118,4 +116,5 @@ The frame header and frame footer are `32` bytes each. Please set the desired fr
 <img src="image/adc_ip.png" alt="adc_ip" style="width:600px; height:auto;" />
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

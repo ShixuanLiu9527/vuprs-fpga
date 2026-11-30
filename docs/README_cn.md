@@ -2,15 +2,11 @@
 
 **Vehicle Underbody Positioning and Recognition System · FPGA**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" />
-  <img src="https://img.shields.io/badge/Vivado-2022-064F8C.svg?style=flat-square" alt="Vivado 2022" />
-  <img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
-</p>
+<img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" />
+<img src="https://img.shields.io/badge/Vivado-2022-064F8C.svg?style=flat-square" alt="Vivado 2022" />
+<img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
 
-<p align="center">
-  <a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延迟, 时域宽带 FIR 波束形成与 DMA 数据通路, 通过 PCIe 2.0 XDMA 与 RK3568 交互. 属于 [VUPRS](https://github.com/ShixuanLiu9527/vuprs) 项目.
 
@@ -93,4 +89,5 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 | `rtl/` | Vivado 工程与 IP 子模块 |
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

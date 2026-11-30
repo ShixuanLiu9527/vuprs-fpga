@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./m_circular_buffer.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./m_circular_buffer.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 ## IP 核简要描述
 
@@ -55,4 +53,5 @@
 `Step 4`: 释放冻结后, 上位机必须复位模块, 重新开始收集数据, 否则数据将错位.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

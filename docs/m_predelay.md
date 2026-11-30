@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./m_predelay_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./m_predelay_cn.md">简体中文</a>
 
 ## Brief Description of the IP Core
 
@@ -116,4 +114,5 @@ A write to this register triggers a reset.
 `Step 3`: Write `0` to `DO_FREEZE` to release the freeze.  
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

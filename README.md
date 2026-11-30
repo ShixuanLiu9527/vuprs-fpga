@@ -2,15 +2,11 @@
 
 **Vehicle Underbody Positioning and Recognition System · FPGA**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" />
-  <img src="https://img.shields.io/badge/Vivado-2022-064F8C.svg?style=flat-square" alt="Vivado 2022" />
-  <img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
-</p>
+<img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" />
+<img src="https://img.shields.io/badge/Vivado-2022-064F8C.svg?style=flat-square" alt="Vivado 2022" />
+<img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
 
 FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [VUPRS](https://github.com/ShixuanLiu9527/vuprs) project.
 
@@ -93,4 +89,5 @@ The FT2232 EEPROM configuration tool and its guide are in [`jtag/`](./jtag/READM
 | `rtl/` | Vivado project and IP submodule |
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_
