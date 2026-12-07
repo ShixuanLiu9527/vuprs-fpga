@@ -1,4 +1,4 @@
-# VUPRS FPGA
+# <img src="docs/logo_bronze.svg" alt="VUPRS logo" width="24" height="24" /> VUPRS FPGA
 
 **Vehicle Underbody Positioning and Recognition System · FPGA**
 
@@ -16,13 +16,13 @@ FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, 
 ## Block Design
 
 <div align="center">
-  <img src="./docs/image/fpga_structure.png" alt="FPGA system architecture" style="width:1000px; height:auto;" />
+  <img src="./docs/image/fpga_structure.png" alt="FPGA system architecture" width="1000" />
   <br/>
   <em>FPGA system architecture</em>
 </div>
 
 <div align="center">
-  <img src="./docs/image/block_design.png" alt="Vivado Block Design" style="width:1000px; height:auto;" />
+  <img src="./docs/image/block_design.png" alt="Vivado Block Design" width="1000" />
   <br/>
   <em>Vivado Block Design</em>
 </div>
@@ -48,7 +48,7 @@ The address map matches `configs/fpga_config.json` on the board-side server.
 ## Beamforming Chain
 
 <div align="center">
-  <img src="./docs/image/fir_filter_bank.png" alt="Time-domain broadband FIR beamforming" style="width:1000px; height:auto;" />
+  <img src="./docs/image/fir_filter_bank.png" alt="Time-domain broadband FIR beamforming" width="1000" />
   <br/>
   <em>Time-domain broadband FIR beamforming</em>
 </div>

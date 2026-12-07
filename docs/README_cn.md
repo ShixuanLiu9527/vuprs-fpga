@@ -1,4 +1,4 @@
-# VUPRS FPGA
+# <img src="./logo_bronze.svg" alt="VUPRS logo" width="24" height="24" /> VUPRS FPGA
 
 **Vehicle Underbody Positioning and Recognition System · FPGA**
 
@@ -16,13 +16,13 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 ## Block Design
 
 <div align="center">
-  <img src="./image/fpga_structure.png" alt="FPGA 系统架构" style="width:1000px; height:auto;" />
+  <img src="./image/fpga_structure.png" alt="FPGA 系统架构" width="1000" />
   <br/>
   <em>FPGA 系统架构</em>
 </div>
 
 <div align="center">
-  <img src="./image/block_design.png" alt="Vivado Block Design" style="width:1000px; height:auto;" />
+  <img src="./image/block_design.png" alt="Vivado Block Design" width="1000" />
   <br/>
   <em>Vivado Block Design</em>
 </div>
@@ -48,7 +48,7 @@ VUPRS 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预延
 ## 波束形成链路
 
 <div align="center">
-  <img src="./image/fir_filter_bank.png" alt="时域宽带 FIR 波束形成" style="width:1000px; height:auto;" />
+  <img src="./image/fir_filter_bank.png" alt="时域宽带 FIR 波束形成" width="1000" />
   <br/>
   <em>时域宽带 FIR 波束形成</em>
 </div>
